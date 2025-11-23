@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DashboardController!{% endblock %}
+
+{% block body %}
+  <div style="text-align: center; margin-top: 50px;">
+
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <h1>You are logged in as Admin. You have full access.</h1>
+        {% elseif is_granted('ROLE_STAFF') %}
+            <h1>You are logged in as Regular STAFF</h1>
+        {% elseif is_granted('ROLE_USER') %}
+            <h1>You are logged in as a REGULAR USER</h1>
+        {% else %}
+            <h1>Access Denied.</h1>
+        {% endif %}
+    </div>
+{% endblock %}
